@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3f9ff">
+<title>SAFE SIGNAL — 5분 안에 대피하라</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap');
+:root{--navy:#102b46;--blue:#287bd1;--sky:#72c8f2;--ice:#eaf6ff;--text:#193a57;--muted:#6b8297;--line:#dceaf5;--green:#159a73;--yellow:#ffd86b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f9fd;color:var(--text);font-family:'Noto Sans KR',sans-serif;overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(circle at 80% 12%,#dff3ff 0,transparent 30%),radial-gradient(circle at 10% 80%,#e9f5ff 0,transparent 28%),linear-gradient(145deg,#f8fcff,#eff7fd)}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.11'/%3E%3C/svg%3E")}
+.wrap{max-width:1220px;margin:auto;padding:24px 5.5vw 70px}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:35px;animation:drop .7s both}
+.logo{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.16em;font-weight:900;color:#1b4b73}.logo-icon{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#2176c9,#75c9ed);display:grid;place-items:center;color:#fff;font-size:17px;box-shadow:0 8px 20px #287bd133}
+.nav-right{display:flex;align-items:center;gap:10px;color:#7890a3;font-size:10px;font-weight:800;letter-spacing:.1em}.live-dot{width:7px;height:7px;background:#26b58c;border-radius:50%;box-shadow:0 0 0 5px #26b58c20;animation:pulse 1.6s infinite}
+.hero{display:grid;grid-template-columns:1fr 1.04fr;gap:38px;align-items:center;min-height:550px}
+.kicker{display:flex;align-items:center;gap:10px;color:#2879c7;font-size:10px;letter-spacing:.18em;font-weight:900;margin-bottom:20px}.kicker:before{content:"";width:28px;height:2px;background:#57b4e5}
+h1{font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-size:clamp(52px,6vw,82px);line-height:1.03;letter-spacing:-.045em;margin:0;color:#123452;font-weight:400}
+h1 .blue{color:#2c83d2;display:block;text-shadow:0 8px 24px #4e9bd522}
+.hero-desc{max-width:470px;color:#657f94;font-size:13px;line-height:2;margin:22px 0 25px}
+.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}.tag{border:1px solid #dceaf5;background:#ffffffb8;border-radius:8px;padding:8px 11px;font-size:10px;color:#58758e;font-weight:800}.tag b{color:#267bc5}
+.start{position:relative;border:0;border-radius:12px;padding:16px 23px;color:#fff;font-size:12px;font-weight:900;letter-spacing:.02em;background:linear-gradient(105deg,#2477c8,#4caee1);box-shadow:0 12px 25px #2d80c533;overflow:hidden;transition:.25s}.start:before{content:"";position:absolute;top:-60%;left:-35%;width:25%;height:220%;background:#ffffff55;transform:rotate(25deg);transition:.6s}.start:hover{transform:translateY(-3px);box-shadow:0 16px 32px #2d80c544}.start:hover:before{left:120%}
+.hero-art{height:490px;position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(155deg,#c8eaff 0%,#9bd7f6 48%,#7dbde9 100%);box-shadow:0 26px 70px #377cac22;border:1px solid #c8e6f7;isolation:isolate}
+.art-grid{position:absolute;inset:0;background-image:linear-gradient(#fff3 1px,transparent 1px),linear-gradient(90deg,#fff3 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 90%);opacity:.55}
+.orb{position:absolute;width:185px;height:185px;border-radius:50%;right:10%;top:11%;background:radial-gradient(circle at 35% 35%,#fff7d4,#ffe49c 55%,#ffc96d);box-shadow:0 0 0 18px #ffffff24,0 0 65px #fff6a4aa;animation:float 6s ease-in-out infinite}
+.orbit{position:absolute;width:280px;height:90px;border:1px solid #ffffff9c;border-radius:50%;right:1%;top:21%;transform:rotate(-22deg);animation:orbit 14s linear infinite}
+.orbit:after{content:"";position:absolute;width:9px;height:9px;background:white;border-radius:50%;left:20%;top:4px;box-shadow:0 0 12px white}
+.cloud{position:absolute;width:105px;height:24px;border-radius:40px;background:#ffffffbd;top:24%;left:12%;filter:drop-shadow(0 7px 8px #5296c322);animation:drift 18s linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%;bottom:6px}.cloud:before{width:36px;height:36px;left:17px}.cloud:after{width:28px;height:28px;left:48px}
+.city{position:absolute;bottom:0;left:0;right:0;height:49%;display:flex;align-items:end;gap:9px;padding:0 7%;z-index:1}
+.building{position:relative;flex:1;border-radius:8px 8px 0 0;border:1px solid #b2d9ee;border-bottom:0;background:linear-gradient(120deg,#fff,#e9f7ff);box-shadow:inset 0 0 0 7px #e4f3fc;animation:rise 1s both}
+.building:nth-child(1){height:62%;animation-delay:.2s}.building:nth-child(2){height:92%;flex:1.15;animation-delay:.35s}.building:nth-child(3){height:73%;animation-delay:.5s}.building:nth-child(4){height:55%;animation-delay:.65s}
+.building:after{content:"";position:absolute;inset:17px 12px;background:repeating-linear-gradient(90deg,#9bcce8 0 11px,transparent 11px 24px),repeating-linear-gradient(0deg,transparent 0 23px,#9bcce8 23px 28px);opacity:.8}
+.road{position:absolute;z-index:2;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#d3eaf7,#b8d9ed);border-top:2px solid #fff}
+.road:after{content:"";position:absolute;top:31px;left:0;right:0;border-top:3px dashed #fff}
+.shelter{position:absolute;z-index:4;bottom:12%;left:50%;transform:translateX(-50%);width:185px;padding:13px;background:#ffffffed;border:1px solid #fff;border-radius:13px;text-align:center;box-shadow:0 12px 28px #286c9b35;animation:bob 3s ease-in-out infinite}
+.shelter small{display:block;color:#6e91a9;font-size:9px;letter-spacing:.12em;font-weight:900}.shelter b{display:block;color:#236da8;font-size:16px;margin-top:4px}
+.map-pin{position:absolute;z-index:5;left:46%;bottom:30%;width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#2879c7;border:4px solid white;box-shadow:0 5px 14px #14598c55;animation:pin 2s infinite}
+.map-pin:after{content:"";position:absolute;inset:6px;border-radius:50%;background:white}
+.art-label{position:absolute;z-index:5;left:22px;top:22px;color:#28658f;font-size:9px;letter-spacing:.16em;font-weight:900;background:#ffffff9c;padding:9px 12px;border-radius:7px;backdrop-filter:blur(8px)}
+.coord{position:absolute;z-index:5;right:20px;bottom:20px;font-size:9px;letter-spacing:.1em;color:#fff;font-weight:800;text-shadow:0 1px 5px #28658f}
+.scan{position:absolute;z-index:3;left:0;right:0;height:2px;top:0;background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 18px #fff;animation:scan 6s linear infinite;opacity:.8}
+.section{margin-top:70px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.section-head h2{margin:0;font-size:22px;letter-spacing:-.04em}.section-head p{margin:0;color:#8196a8;font-size:11px}
+.mission-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.mission{position:relative;overflow:hidden;background:#ffffffd9;border:1px solid #deebf5;border-radius:15px;padding:18px;min-height:125px;transition:.25s}.mission:hover{transform:translateY(-5px);box-shadow:0 14px 28px #377cac17;border-color:#acd7f1}.mission-num{font-size:9px;color:#3c91cf;font-weight:900;letter-spacing:.13em}.mission h3{font-size:13px;margin:10px 0 6px}.mission p{font-size:10px;color:#7890a3;line-height:1.7;margin:0}.mission:after{content:"";position:absolute;width:60px;height:60px;border-radius:50%;background:#e8f6ff;right:-22px;bottom:-25px}
+.game{display:none;max-width:810px;margin:55px auto 0;background:#fff;border:1px solid #dceaf5;border-radius:21px;padding:clamp(20px,4vw,36px);box-shadow:0 24px 65px #286d9b17;animation:gamein .55s both}.game.active{display:block}
+.game-top{display:flex;justify-content:space-between;align-items:center}.zone{font-size:10px;letter-spacing:.12em;font-weight:900;color:#2b83cb}.clock{font-size:10px;color:#607f98;background:#eff8fe;border-radius:99px;padding:8px 11px;font-weight:900}
+.progress{height:5px;background:#edf4f9;border-radius:99px;overflow:hidden;margin:16px 0 23px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#2879c7,#77c9ed);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.scene{position:relative;border-radius:13px;background:linear-gradient(110deg,#eff8ff,#f8fcff);border:1px solid #e1eef7;padding:16px 18px;margin-bottom:21px;color:#5d7890;font-size:12px;line-height:1.85;overflow:hidden}.scene:before{content:"LIVE SCENE";display:block;color:#3c8dc5;font-size:8px;font-weight:900;letter-spacing:.17em;margin-bottom:5px}.scene strong{color:#215b89}
+.qtitle{font-size:21px;line-height:1.5;letter-spacing:-.04em;margin:0 0 17px}.options{display:grid;gap:9px}.option{border:1px solid #dfebf4;background:#fcfdff;border-radius:11px;text-align:left;padding:13px 15px;color:#36556e;font-size:12px;line-height:1.65;transition:.18s}.option:hover{border-color:#86c5e8;background:#f2faff;transform:translateX(3px)}.option:disabled{cursor:default;transform:none}.option.correct{background:#effaf6;border-color:#70c6a8;color:#176b50}.option.wrong{background:#fff4f3;border-color:#e7aaaa;color:#9c4a4a}
+.feedback{min-height:49px;margin-top:14px;font-size:11px;line-height:1.8;color:#5d788d}.feedback.pop{animation:fadeup .3s both}.game-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}.hint{border:1px solid #dceaf5;background:#fff;color:#668198;border-radius:10px;padding:11px 15px;font-size:11px;font-weight:800}.hint:disabled{opacity:.4}.next{border:0;background:linear-gradient(100deg,#2879c7,#58b5e2);color:white;border-radius:10px;padding:12px 18px;font-size:11px;font-weight:900;box-shadow:0 7px 17px #2879c72b}.next:disabled{opacity:.35;cursor:default;box-shadow:none}
+.codebox{display:flex;gap:9px;margin-top:8px}.codebox input{min-width:0;flex:1;border:1px solid #cfe1ef;border-radius:10px;padding:13px;text-align:center;letter-spacing:.24em;color:#214c70;font-weight:900;outline:none}.codebox input:focus{border-color:#58a8dc;box-shadow:0 0 0 3px #58a8dc20}
+.result{text-align:center;padding:20px 8px;animation:fadeup .5s both}.result-icon{font-size:48px;animation:bob 2s infinite}.result h2{font-size:28px;margin:9px 0}.result p{font-size:12px;color:#6b8297;line-height:1.9}.result-panel{max-width:440px;margin:17px auto;background:#eff8ff;border:1px solid #d8ebf7;padding:14px;border-radius:12px;color:#52748d;font-size:11px;line-height:1.8}
+.footer{text-align:center;margin-top:65px;color:#91a5b5;font-size:9px;line-height:1.8}
+@keyframes drop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@keyframes orbit{to{transform:rotate(338deg)}}
+@keyframes drift{0%{transform:translateX(0)}50%{transform:translateX(35px)}100%{transform:translateX(0)}}
+@keyframes rise{from{transform:translateY(60px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes pin{0%,100%{box-shadow:0 5px 14px #14598c55}50%{box-shadow:0 5px 14px #14598c55,0 0 0 9px #ffffff66}}
+@keyframes scan{0%{top:0}100%{top:100%}}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #26b58c10}}
+@keyframes gamein{from{opacity:0;transform:translateY(20px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:25px}.hero-art{grid-row:1;height:380px}.mission-row{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.section-head p{margin-top:7px}}
+@media(max-width:480px){.wrap{padding:18px 5vw 50px}.hero-art{height:300px}.hero-desc{font-size:12px}h1{font-size:54px}.mission-row{gap:8px}.mission{padding:14px;min-height:115px}.qtitle{font-size:18px}.game-actions{flex-direction:column;align-items:stretch}.game-actions button{width:100%}.codebox{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* 화면 단위 진행 및 가독성 개선 */
+.wrap{max-width:1280px;padding:clamp(14px,2.2vh,24px) 5.5vw 28px}
+.nav{margin-bottom:clamp(12px,2vh,24px)}
+.page{display:none;min-height:calc(100svh - 105px);animation:gamein .4s both}
+.page.active{display:flex;flex-direction:column;justify-content:center}
+.hero{min-height:0;flex:1;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,42px)}
+.hero-art{height:min(58svh,520px);min-height:300px}
+.kicker{font-size:13px;margin-bottom:clamp(10px,1.8vh,20px)}
+.hero-desc{font-size:clamp(15px,1.2vw,18px);line-height:1.8;margin:clamp(12px,2vh,22px) 0}
+.tag{font-size:13px;padding:9px 12px}
+.start{font-size:16px;padding:16px 24px}
+.logo{font-size:14px}.nav-right{font-size:12px}
+.home-actions{display:flex;justify-content:flex-start;margin-top:clamp(12px,2vh,20px)}
+.mission-section{margin:0; width:100%}
+.section-head h2{font-size:clamp(26px,2.4vw,34px)}
+.section-head p{font-size:15px}
+.mission-row{gap:16px}
+.mission{padding:22px;min-height:170px}
+.mission-num{font-size:13px}
+.mission h3{font-size:19px;margin:14px 0 9px}
+.mission p{font-size:15px;line-height:1.75}
+.page-actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.game{margin:0 auto;width:100%;max-width:900px}
+.zone{font-size:14px}.clock{font-size:13px}
+.scene{font-size:16px;line-height:1.85;padding:18px 20px}
+.scene:before{font-size:11px}
+.qtitle{font-size:clamp(24px,2.4vw,30px);line-height:1.45}
+.option{font-size:17px;line-height:1.7;padding:16px 18px}
+.hint,.next{font-size:15px;padding:14px 18px}
+.feedback{font-size:15px;line-height:1.8}
+.codebox input{font-size:18px}
+.result h2{font-size:32px}.result p{font-size:16px}.result-panel{font-size:15px}
+.footer{margin-top:16px;font-size:11px}
+@media(max-width:850px){
+ .page{min-height:calc(100svh - 82px)}
+ .hero{grid-template-columns:1fr;gap:12px;justify-content:center}
+ .hero-art{grid-row:1;height:clamp(190px,32svh,300px);min-height:0}
+ .hero-copy{display:flex;flex-direction:column;align-items:flex-start}
+ .kicker{margin-bottom:8px}
+ .hero-desc{margin:8px 0 12px;font-size:14px;line-height:1.65}
+ h1{font-size:clamp(44px,9vw,62px)}
+ .hero-meta{margin-bottom:12px;gap:6px}
+ .tag{font-size:11px;padding:7px 9px}
+ .start{font-size:14px;padding:13px 18px}
+ .mission-row{grid-template-columns:repeat(2,1fr)}
+ .mission{min-height:140px;padding:16px}
+ .mission h3{font-size:16px}.mission p{font-size:13px}
+ .section-head p{font-size:13px}
+}
+@media(max-width:480px){
+ .wrap{padding:12px 5vw 18px}
+ .nav{margin-bottom:8px}
+ .nav-right{font-size:9px;letter-spacing:0}
+ .logo{font-size:12px}
+ .hero-art{height:25svh;min-height:155px}
+ .hero-desc{font-size:12px;line-height:1.55}
+ .kicker{font-size:10px}
+ .hero-meta{gap:5px}
+ .tag{font-size:10px;padding:6px 7px}
+ .home-actions{margin-top:10px}
+ .mission-row{gap:8px}
+ .mission{padding:12px;min-height:125px}
+ .mission-num{font-size:10px}
+ .mission h3{font-size:14px;margin:8px 0 5px}
+ .mission p{font-size:11px;line-height:1.55}
+ .section-head h2{font-size:23px}
+ .section-head p{font-size:11px}
+ .page-actions{margin-top:14px}
+ .page-actions button{font-size:12px;padding:12px}
+ .game{padding:17px;margin:0}
+ .scene{font-size:14px;padding:14px;margin-bottom:14px}
+ .qtitle{font-size:21px}
+ .option{font-size:14px;padding:13px}
+ .feedback{font-size:13px}
+ .game-actions{flex-direction:row;align-items:stretch}
+ .game-actions button{width:auto;flex:1}
+ .codebox{flex-direction:column}
+}
+
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="wrap">
+<header class="nav"><div class="logo"><span class="logo-icon">✓</span> SAFE SIGNAL</div><div class="nav-right"><span class="live-dot"></span> EMERGENCY TRAINING SIMULATION <span>· 2026</span></div></header>
+<main>
+<section class="page active" id="homePage"><section class="hero" id="home">
+<div class="hero-copy">
+<div class="kicker">ONLINE ESCAPE ROOM / SAFETY MISSION</div>
+<h1>SAFE<span class="blue">ZONE.</span></h1>
+<p class="hero-desc">오후 3시 17분. 평범하던 학교에 긴급 재난 알림이 울렸다. 안내 방송은 잠시 끊겼고, 단체 채팅방에는 서로 다른 정보가 올라오기 시작했다. 안전지원팀의 임시 요원이 된 당신. 5분 안에 정확한 정보를 확인하고 모두를 안전 구역으로 안내하라.</p>
+<div class="hero-meta"><span class="tag">PLAY TIME <b>3–5 MIN</b></span><span class="tag">MISSIONS <b>09</b></span><span class="tag">LEVEL <b>NORMAL</b></span></div>
+<button class="start" id="startBtn">미션 시작하기 <span aria-hidden="true">　↗</span></button>
+</div>
+<div class="hero-art"><div class="art-grid"></div><div class="orb"></div><div class="orbit"></div><div class="cloud"></div><div class="art-label">SAFE CITY / EVACUATION MAP</div><div class="scan"></div><div class="city"><div class="building"></div><div class="building"></div><div class="building"></div><div class="building"></div></div><div class="road"></div><div class="map-pin"></div><div class="shelter"><small>DESIGNATED SHELTER</small><b>SAFE ZONE</b></div><div class="coord">37° 33' N　126° 58' E　/　AREA SECURED</div></div>
+</section><div class="home-actions"><button class="start" id="missionPageBtn">이번 작전의 미션 보기　↗</button></div></section>
+<section class="page" id="missionPage"><section class="section mission-section"><div class="section-head"><h2>이번 작전의 미션</h2><p>3개의 구역을 통과하고 최종 대피 코드를 완성하라.</p></div>
+<div class="mission-row">
+<article class="mission"><div class="mission-num">01 / ALERT</div><h3>경보가 울렸다</h3><p>경보 확인 · 상황 파악 · 최초 행동 결정</p></article>
+<article class="mission"><div class="mission-num">02 / VERIFY</div><h3>정보를 판별하라</h3><p>공식 안내 확인 · 잘못된 정보 걸러내기</p></article>
+<article class="mission"><div class="mission-num">03 / EVACUATE</div><h3>대피 경로를 확보하라</h3><p>대피 장소 선택 · 안전한 이동 판단</p></article>
+<article class="mission"><div class="mission-num">04 / FINAL</div><h3>SAFE ZONE 진입</h3><p>마지막 암호를 입력하고 임무 완료</p></article>
+</div><div class="page-actions"><button class="hint" id="backHomeBtn">← 첫 화면</button><button class="start" id="missionStartBtn">작전 시작하기　↗</button></div></section></section>
+<section class="page" id="gamePage"><section class="game" id="game">
+<div class="game-top"><div class="zone" id="zone">ZONE 01 · MISSION 01</div><div class="clock" id="clock">● MISSION IN PROGRESS</div></div>
+<div class="progress"><div class="progress-fill" id="progress"></div></div>
+<div class="scene" id="scene"></div><h2 class="qtitle" id="question"></h2><div class="options" id="options"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="game-actions"><button class="hint" id="hintBtn">힌트 확인</button><button class="next" id="nextBtn" disabled>다음 미션　→</button></div>
+</section></section>
+</main>
+<footer class="footer">SAFE SIGNAL · EDUCATIONAL EXPERIENCE<br>실제 비상상황에서는 재난문자, 방송, 관계 기관의 최신 공식 안내와 지정된 대피 지침을 따르세요.</footer>
+</div>
+<script>
+const missions=[
+{z:"ZONE 01 / ALERT",s:"<strong>[15:17:08]</strong> 교내 스피커에서 긴급 안내음이 들린다. 휴대전화에도 재난 알림이 도착했다. 주변 학생들은 무슨 일인지 서로 묻고 있다.",q:"가장 먼저 해야 할 행동은?",o:["친구들이 말하는 내용을 모아 상황을 추측한다","재난문자와 방송 등 공식 안내를 확인한다","무슨 일인지 보려고 건물 밖으로 나간다"],a:1,h:"긴급 상황에서는 출처가 분명한 정보부터 확인해야 한다.",e:"재난문자·방송·관계 기관의 공식 안내를 우선 확인해야 해."},
+{z:"ZONE 01 / ALERT",s:"<strong>[15:17:42]</strong> 안내에는 상황에 따라 실내 대기 또는 지정 장소 대피가 필요하다고 적혀 있다. 친구는 무조건 밖으로 나가야 한다고 주장한다.",q:"이때 가장 올바른 판단은?",o:["모든 경보는 무조건 밖으로 나가라는 뜻이다","주변 사람의 의견이 많으면 그쪽을 따른다","경보 종류와 현재 상황에 대한 공식 행동요령을 확인한다"],a:2,h:"경보의 종류와 상황에 따라 행동요령이 달라질 수 있어.",e:"경보마다 의미와 행동요령이 다를 수 있어. 내용을 확인한 뒤 안내에 따라야 해."},
+{z:"ZONE 01 / ALERT",s:"<strong>[15:18:10]</strong> 휴대전화에 알림이 여러 개 도착했다. 일부 메시지는 오래된 내용이고, 일부는 출처가 불분명하다.",q:"정보를 확인할 때 가장 신뢰할 수 있는 기준은?",o:["게시물의 조회 수와 댓글 수","공식 기관이 발표한 최신 안내인지 여부","친구가 여러 번 전달했는지 여부"],a:1,h:"누가, 언제 발표한 정보인지 확인하자.",e:"공식 기관이 발표한 최신 정보인지 확인해야 해. 공유 횟수가 정확성을 보장하지는 않아."},
+{z:"ZONE 02 / VERIFY",s:"<strong>[15:18:46]</strong> 단체 채팅방에 '북문이 안전하다'는 메시지가 올라왔다. 하지만 공식 안내에는 대피 장소가 따로 지정되어 있다.",q:"어떤 정보를 따라야 할까?",o:["가장 먼저 올라온 단체 채팅 메시지","친한 친구가 보낸 개인 메시지","관계 기관이 안내한 지정 대피 장소와 경로"],a:2,h:"대피 장소는 개인 추측이 아니라 공식 안내를 기준으로 정해.",e:"대피 장소와 경로는 현장 상황에 따라 달라질 수 있으므로 공식 안내를 따라야 해."},
+{z:"ZONE 02 / VERIFY",s:"<strong>[15:19:15]</strong> 누군가 확인되지 않은 사진과 함께 '위험이 이미 지나갔다'고 말한다. 아직 공식적인 상황 종료 안내는 없다.",q:"이때 가장 적절한 행동은?",o:["상황이 끝났다고 생각하고 일상 행동을 시작한다","확인되지 않은 내용을 퍼뜨리지 않고 공식 안내를 기다린다","사진을 다른 단체방에 공유해 의견을 묻는다"],a:1,h:"상황 종료 여부도 공식적으로 확인해야 해.",e:"확인되지 않은 정보는 혼란을 키울 수 있어. 상황 종료 역시 공식 안내로 확인해야 해."},
+{z:"ZONE 03 / EVACUATE",s:"<strong>[15:20:02]</strong> 공식 안내에 따라 지정된 대피 장소로 이동하기로 했다. 이동 중에는 안내 표지와 담당자의 지시를 확인해야 한다.",q:"안전한 대피 방법으로 가장 적절한 것은?",o:["안내된 경로와 담당자의 지시에 따라 침착하게 이동한다","사람이 적어 보이는 통로라면 어디든 이용한다","빨리 도착하려고 안내와 다른 지름길을 찾는다"],a:0,h:"빠른 이동보다 안내된 안전 경로를 따르는 것이 중요해.",e:"상황을 고려해 지정된 경로와 담당자의 안내를 따라야 해."},
+{z:"ZONE 03 / EVACUATE",s:"<strong>[15:20:39]</strong> 이동 중 한 학생이 불안해하며 어디로 가야 할지 몰라 멈춰 있다. 주변도 조금 혼잡해졌다.",q:"주변 사람과 함께 대피할 때 바람직한 행동은?",o:["혼잡하니 다른 사람을 밀고 먼저 이동한다","상대에게 침착하게 안내를 알려주고 질서를 지킨다","모두가 알아서 할 수 있도록 그냥 지나간다"],a:1,h:"대피는 혼자만의 이동이 아니라 모두의 안전을 지키는 과정이야.",e:"침착하게 안내하고 질서를 지키며 주변 사람을 배려해야 해."},
+{z:"ZONE 03 / EVACUATE",s:"<strong>[15:21:11]</strong> 대피 장소에 도착했다. 몇몇 학생은 가족에게 연락하려 하고, 다른 학생은 확인되지 않은 소식을 계속 공유하고 있다.",q:"대피 장소에 도착한 뒤 적절한 행동은?",o:["안내된 장소에서 대기하며 추가 지시를 확인한다","안전해 보이면 개인 판단으로 바로 귀가한다","확인되지 않은 상황을 온라인에 먼저 게시한다"],a:0,h:"도착한 뒤에도 공식적인 추가 안내를 확인해야 해.",e:"대피 장소에 도착했다고 모든 상황이 끝난 것은 아니야. 안내된 장소에서 대기하고 추가 지시를 확인해야 해."},
+{z:"FINAL / SAFE ZONE",s:"<strong>[15:21:45]</strong> 안전지원팀 단말기에 최종 확인 창이 나타났다. 마지막 인증 코드를 입력하면 안전 구역의 문이 열린다.",q:"최종 대피 코드를 입력하라.",code:true,h:"정답을 모두 확인한 뒤 획득한 미션 단어를 순서대로 이어 붙여 봐.",e:"인증 성공! 모든 미션을 완료하고 SAFE ZONE에 도착했어."}
+];
+let n=0,score=0,done=false,startAt=0,interval;
+const $=id=>document.getElementById(id);
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0,behavior:"instant"});}
+function begin(){n=0;score=0;startAt=Date.now();showPage("gamePage");$("game").classList.add("active");interval=setInterval(()=>{let s=Math.floor((Date.now()-startAt)/1000);$("clock").textContent="● "+Math.floor(s/60)+"분 "+String(s%60).padStart(2,"0")+"초 경과";},1000);draw();}
+function draw(){done=false;let m=missions[n];$("zone").textContent=m.z+" · "+(m.code?"FINAL CHECK":"MISSION "+String(n+1).padStart(2,"0"));$("progress").style.width=(n/missions.length*100)+"%";$("scene").innerHTML=m.s;$("question").textContent=m.q;$("options").innerHTML="";$("feedback").textContent="";$("feedback").classList.remove("pop");
+if(m.code){let row=document.createElement("div");row.className="codebox";let input=document.createElement("input");input.id="finalCode";input.maxLength=8;input.placeholder="FINAL CODE";let b=document.createElement("button");b.className="next";b.textContent="인증하기";b.onclick=verify;row.append(input,b);$("options").append(row);}
+else m.o.forEach((v,i)=>{let b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+i)+"　"+v;b.onclick=()=>answer(i,b);$("options").append(b);});
+$("nextBtn").disabled=true;$("nextBtn").textContent=n===missions.length-1?"임무 완료":"다음 미션　→";$("hintBtn").disabled=false;}
+function feedback(t){$("feedback").textContent=t;$("feedback").classList.remove("pop");void $("feedback").offsetWidth;$("feedback").classList.add("pop");}
+function answer(i,btn){if(done)return;done=true;let m=missions[n];[...$("options").children].forEach((b,j)=>{b.disabled=true;if(j===m.a)b.classList.add("correct");});if(i===m.a){score++;feedback("정답! "+m.e);}else{btn.classList.add("wrong");feedback("정답을 확인했어. "+m.e);} $("nextBtn").disabled=false;$("hintBtn").disabled=true;}
+function verify(){let v=$("finalCode").value.trim().toUpperCase().replace(/\s/g,"");if(v==="SAFEZONE"){done=true;score++;feedback("인증 성공! SAFE ZONE 진입이 승인됐어.");$("nextBtn").disabled=false;$("hintBtn").disabled=true;}else feedback("코드가 일치하지 않아. SAFE ZONE의 이름을 띄어쓰기 없이 입력해 봐.");}
+function finish(){clearInterval(interval);let s=Math.floor((Date.now()-startAt)/1000);$("zone").textContent="MISSION COMPLETE";$("progress").style.width="100%";$("scene").style.display="none";$("question").textContent="";$("options").innerHTML='<div class="result"><div class="result-icon">🏅</div><h2>SAFE ZONE 도착!</h2><p>모든 미션을 완료했어.<br>첫 선택 정답 '+score+' / 9　·　소요 시간 '+Math.floor(s/60)+'분 '+String(s%60).padStart(2,"0")+'초</p><div class="result-panel"><b>MISSION CLEAR</b><br>공식 정보 확인 → 상황별 행동요령 확인 → 지정된 장소와 경로로 대피 → 현장 안내에 따라 대기</div></div>';$("feedback").textContent="실제 재난 상황에서는 지역과 상황에 따라 안내가 달라질 수 있으므로 공식 안내를 반드시 확인해.";$("hintBtn").style.display="none";$("nextBtn").textContent="처음으로";$("nextBtn").disabled=false;$("nextBtn").onclick=()=>{clearInterval(interval);$("scene").style.display="";$("hintBtn").style.display="";$("nextBtn").onclick=handleNext;showPage("homePage");};}
+function handleNext(){if(!done)return;if(n<missions.length-1){n++;draw();}else finish();}\n$("startBtn").onclick=()=>showPage("missionPage");$("missionPageBtn").onclick=()=>showPage("missionPage");$("backHomeBtn").onclick=()=>showPage("homePage");$("missionStartBtn").onclick=begin;$("hintBtn").onclick=()=>feedback("HINT　"+missions[n].h);$("nextBtn").onclick=handleNext;
+</script>
+</body>
+</html>
